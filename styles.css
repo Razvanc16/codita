@@ -4,7 +4,6 @@
   --accent-dark: #973006;
   --biscuit: #D9985A;
   --peach: #F8DCC4;
-  --peach-deep: #F1C4A0;
   --peach-soft: #FCEEE2;
   --paper: #FCF8F0;
   --sand: #F5ECDD;
@@ -61,39 +60,39 @@ button { cursor: pointer; transition: transform .16s var(--ease-out), background
 .cart-btn { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 0; border-radius: var(--radius); background: var(--ink); color: var(--white); font-size: 16px; font-weight: 700; }
 .cart-count { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--white); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 
-/* Hero: mesaj central si trei animale care se uita peste marginea panourilor.
-   Soricarul e aceeasi poza de doua ori: corpul taiat la margine si labutele peste panou. */
-/* Panoul umple primul ecran; --dachs e latimea soricarului si tine si de inaltimea ecranului.
+/* Hero: mesaj central si trei animale cu labutele peste marginea panourilor.
+   Fiecare poza e pusa de doua ori: corpul taiat la margine (--edge) si labutele peste panou.
+   --pet e latimea goldenului si tine si de inaltimea ecranului, ca panoul sa umple primul ecran.
    Umbra plina acopera locul headerului cat timp panoul urca la final de intro. */
-.hero { --dachs: clamp(240px, min(33vw, 52svh), 540px); display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header-h)), 940px, 85vw); background: var(--peach); box-shadow: 0 calc(-1 * var(--header-h)) 0 var(--peach); overflow: hidden; }
-.hero-text { padding-top: clamp(28px, 5svh, 64px); text-align: center; }
+.hero { --pet: clamp(250px, min(36vw, 46svh), 540px); display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header-h)), 940px, 85vw); background: var(--peach-soft); box-shadow: 0 calc(-1 * var(--header-h)) 0 var(--peach-soft); overflow: hidden; }
+.hero-text { padding-top: clamp(24px, 4.5svh, 60px); text-align: center; }
 .hero h1 { max-width: 10.5em; margin: 0 auto; font-size: clamp(40px, 5vw, 76px); line-height: 1.04; }
 .nowrap { white-space: nowrap; }
-.hero-sub { margin: 16px auto 0; font-size: 18px; line-height: 1.45; color: var(--text-2); }
-.hero-pets, .ledge { display: grid; grid-template-columns: 1fr minmax(0, 1.2fr) 1fr; }
-.hero-pets { position: relative; z-index: 1; align-items: end; justify-items: center; margin-top: auto; padding-top: 16px; pointer-events: none; }
-.hero-pet { position: relative; display: block; overflow: hidden; }
+.hero-sub { margin: 14px auto 0; font-size: 18px; line-height: 1.45; color: var(--text-2); }
+.hero-pets, .ledge { display: grid; grid-template-columns: 1fr minmax(0, 1.15fr) 1fr; }
+.hero-pets { position: relative; z-index: 1; align-items: end; justify-items: center; margin-top: auto; padding-top: 12px; pointer-events: none; }
+.hero-pet { position: relative; display: block; width: calc(var(--pet) * .68); aspect-ratio: 1 / var(--above); }
 .hero-pet img { display: block; width: 100%; height: auto; }
-.hero-cat { width: calc(var(--dachs) * .52); }
-.hero-dog { width: calc(var(--dachs) * .7); }
-.hero-dachs { width: var(--dachs); aspect-ratio: 760 / 499; overflow: visible; }
+.hero-golden { --above: .8136; --edge: 77.56%; width: var(--pet); }
+.hero-dachs { --above: .9251; --edge: 76.67%; }
+.hero-cat { --above: .8187; --edge: 72.94%; }
 .hero-body { display: block; height: 100%; overflow: hidden; }
-.hero-pet .hero-paws { position: absolute; top: 0; left: 0; clip-path: inset(77.6% 0 0 0); }
-.ledge-main { grid-area: 1 / 2; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 12px; padding: calc(var(--dachs) * .19 + 20px) 20px 28px; background: var(--accent); }
-.ledge-side { display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%; margin: 0; padding: 24px 20px; list-style: none; background: var(--peach-deep); font-size: 17px; line-height: 1.3; }
+.hero-pet .hero-paws { position: absolute; top: 0; left: 0; clip-path: inset(calc(var(--edge) - 2px) -10% -10% -10%); filter: drop-shadow(0 6px 7px rgba(42, 26, 18, .28)); }
+.ledge-main { grid-area: 1 / 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 22px 12px 14px; background: var(--ink); }
+.ledge-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-size: 16px; }
+.ledge-side { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; width: 100%; margin: 0; padding: calc(var(--pet) * .2 + 18px) 20px 22px; list-style: none; background: var(--peach); font-size: 16px; line-height: 1.3; }
 .ledge-left { grid-area: 1 / 1; }
 .ledge-right { grid-area: 1 / 3; }
-.ledge-side li { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 270px; margin: 0 auto; }
-.ledge-side svg { flex: none; color: var(--accent-dark); }
-.ledge-main .btn { min-height: 52px; padding: 0 24px; font-size: 17px; font-weight: 700; }
-.ledge-main .btn-clear { border: 1.5px solid var(--white); background: none; color: var(--white); }
+.ledge-side li { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 245px; margin: 0 auto; }
+.ledge-side svg { flex: none; width: 26px; height: 26px; color: var(--accent); }
 
-/* Intrarea: animalele se ridica de dupa margine, apoi soricarul pune labutele peste ea.
+/* Intrarea: animalele se ridica de dupa margine, apoi isi pun labutele peste ea, pe rand.
    Asteapta (pets-wait) pana cand intro-ul aproape te-a dus in panou. */
-.hero-pet > img:first-child, .hero-body img { animation: pet-up .7s var(--ease-out) backwards; }
-.hero-cat > img:first-child { animation-delay: .14s; }
-.hero-dog > img:first-child { animation-delay: .22s; }
-.hero-pet .hero-paws { animation: paws-on .28s var(--ease-out) .45s backwards; }
+.hero-pet { --wait: 0s; }
+.hero-dachs { --wait: .16s; }
+.hero-cat { --wait: .26s; }
+.hero-body img { animation: pet-up .7s var(--ease-out) var(--wait) backwards; }
+.hero-pet .hero-paws { animation: paws-on .28s var(--ease-out) calc(var(--wait) + .42s) backwards; }
 .pets-wait .hero-pet img { animation-play-state: paused; }
 @keyframes pet-up { from { transform: translateY(101%); } }
 @keyframes paws-on { from { opacity: 0; transform: translateY(-7%); } }
@@ -338,14 +337,14 @@ body.cart-open { overflow: hidden; }
   .mark { height: 46px; }
   .search { order: 3; flex-basis: 100%; max-width: none; }
   #pachete, #produse, #livrare { scroll-margin-top: 121px; }
-  .hero { --header-h: 121px; min-height: min(calc(100svh - var(--header-h)), 760px); }
+  .hero { --header-h: 121px; --pet: 44vw; min-height: min(calc(100svh - var(--header-h)), 760px); }
   .hero h1 { font-size: 40px; }
   .hero-sub { margin-top: 14px; font-size: 17px; }
-  .hero-pets { grid-template-columns: 24fr 47fr 29fr; padding-top: 28px; }
-  .hero-cat, .hero-dog, .hero-dachs { width: 100%; }
+  .hero-pets { grid-template-columns: 28fr 44fr 28fr; padding-top: 24px; }
+  .hero-pet { width: 100%; }
   .ledge { grid-template-columns: 1fr 1fr; }
-  .ledge-main { grid-area: 1 / 1 / 2 / 3; gap: 10px; padding: calc(47vw * .19 + 18px) 16px 24px; }
-  .ledge-main .btn { flex: 1 1 0; padding: 0 10px; }
+  .ledge-main { grid-area: 1 / 1 / 2 / 3; padding: calc(44vw * .24 + 20px) 16px 10px; }
+  .ledge-main .btn { width: 100%; }
   .ledge-left { grid-area: 2 / 1; }
   .ledge-right { grid-area: 2 / 2; }
   .ledge-side { justify-content: flex-start; padding: 20px 8px 20px 16px; font-size: 15px; }
