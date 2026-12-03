@@ -5,7 +5,7 @@ Sunt ilustrative si nu arata produsele care se vand. Se inlocuiesc inainte de la
 
 `termometru` arata un termometru digital de camera, nu unul de acvariu cu senzor.
 In `ham` se vede un nume pe ham.
-`hero-golden`, `hero-soricar` si `hero-pisica` nu sunt fotografii: au fost generate cu AI (ChatGPT, prin Codex) pe fundal verde si decupate. Arata doar animale, nu produse.
+`hero-pisica`, `hero-soricar` si `hero-hamster` nu sunt fotografii: au fost generate cu AI (ChatGPT, prin Codex) pe fundal verde si decupate. Arata doar animale, nu produse.
 
 | Fisier | Pagina pozei |
 |---|---|
