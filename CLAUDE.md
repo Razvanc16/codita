@@ -10,7 +10,7 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 - Se lucreaza pe rand cu Codex, in acelasi folder: regulile sunt in `AGENTS.md`.
 
 ## Fisiere
-- `index.html` - structura paginii (header cu cautare, hero, avantaje, alegerea animalului, selectii foto pentru joaca/hidratare/confort, kituri, produse, livrare si retur, footer, cos lateral).
+- `index.html` - structura paginii (header cu cautare, hero cu animale si avantaje, alegerea animalului, selectii foto pentru joaca/hidratare/confort, kituri, produse, livrare si retur, footer, cos lateral).
 - `produs.html` si `produs.js` - pagina de produs dupa `?id=`: detalii si kitul asociat. `produs.js` scrie doar continutul, iar cosul si butoanele (`[data-buy]`) sunt tot in `app.js`, ca logica sa existe intr-un singur loc. Cautarea de aici trimite la `index.html?q=`.
 - `termeni.html`, `confidentialitate.html` si `retur.html` - pagini legale statice, in stadiu de ciorna si de verificat de un jurist inainte de lansare.
 - `styles.css` - stiluri, cu tokenii de culoare si font in `:root`.
@@ -24,11 +24,10 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 ## Design
 - Culori: fundal crem `#F5ECDD` si `#FCF8F0`, text maro inchis `#2A1A12`, un singur accent portocaliu ars `#BC400A` (butoane, linkuri), piersica `#F8DCC4` (etichete), biscuit `#D9985A` (osul din intro). Cerute de client dupa ce a respins varianta cobalt cu galben: fara bloc mare colorat, aspect mai elegant.
 - Fonturi: Questrial (titluri, preturi) si Karla (text), aceleasi ca pe zori-shop.ro, ca logoul scris de mana sa fie singurul element cu personalitate. Respinse de client: Bricolage Grotesque, Sansita.
-- Asezare: magazin cu poze mari, dupa referintele clientului (PawMart, PawLab, frisk), dar aerisit: clientul a spus ca prima varianta era prea incarcata. Hero piersica pe toata latimea, cu poza decupata intr-o forma organica (SVG `clipPath` in `index.html`) si margine valurita jos, dupa tema Fetch, fiecare informatie apare o singura data, kituri 2 + 3 (nume, continut, pret, economie), produse pe 4 coloane doar cu poza, nume, pret si buton. La inceput se vad 8 produse, restul la buton. Colturi de 10 px la butoane, 18 px la poze. Portocaliu plin doar pe hero, kituri si finalizarea comenzii.
+- Asezare: magazin cu poze mari, dupa referintele clientului (PawMart, PawLab, frisk), dar aerisit: clientul a spus ca prima varianta era prea incarcata. Hero piersica pe toata latimea, fiecare informatie apare o singura data, kituri 2 + 3 (nume, continut, pret, economie), produse pe 4 coloane doar cu poza, nume, pret si buton. La inceput se vad 8 produse, restul la buton. Colturi de 10 px la butoane, 18 px la poze. Portocaliu plin doar pe hero, kituri si finalizarea comenzii.
 - Sub alegerea animalului sunt trei carduri foto legate de produse reale din catalog: joaca, hidratare si confort.
 - Descrierile produselor (`desc` din `data.js`) nu se afiseaza in lista, sunt pastrate pentru paginile de produs.
-- Hero-ul si intro-ul de la prima intrare au trei animale decupate (pisica, soricar si caine) care incadreaza mesajul principal; imaginile au fundal transparent si inlocuiesc cainele singur din hero.
-- Deasupra footerului, trei animale decupate (`margine-*.webp`, fundal transparent) se uita peste margine, dupa referinta CozyPaws. Soricarul are labutele peste margine: `margin-bottom` din `.peek-paws` e legat de latimea lui.
+- Hero dupa referinta CozyPaws: titlu centrat, trei animale (`margine-*.webp`, fundal transparent) care se uita peste marginea a trei panouri. In mijloc sunt butoanele, pe laterale avantajele. La intrare, animalele se ridica de dupa margine dupa intro-ul cu biscuitele (CSS, `pet-up` si `paws-on`). Soricarul e aceeasi poza de doua ori, taiata la 77.6%: corpul in spatele marginii, labutele peste ea.
 - Din referinte nu s-au preluat recenziile, notele si numarul de clienti: nu exista date reale.
 - Sectiunea "Pentru cine cumperi azi?" are butoane cu poze pe animal. Alegerea filtreaza kiturile si produsele si coboara la kituri.
 - Evita: eticheta cu litere mari deasupra fiecarui titlu, un singur cuvant colorat intr-un titlu, carduri identice peste tot, animatii de aparitie la fiecare sectiune.

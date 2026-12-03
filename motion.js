@@ -125,11 +125,6 @@
 
       var a = mark.getBoundingClientRect();
       var b = logo.querySelector(".mark").getBoundingClientRect();
-      var pets = splash.querySelector(".splash-pets");
-      if (pets) {
-        pets.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(24px)" }],
-          { duration: 420, delay: 100, easing: EASE_OUT, fill: "both" });
-      }
       splash.querySelector(".splash-bg").animate(
         [{ opacity: 1 }, { opacity: 0 }],
         { duration: 400, delay: 200, easing: "ease", fill: "both" }
@@ -225,18 +220,6 @@
       bump(target);
       logoTail.wag(0.9);
     };
-  }
-
-  /* ---------- Animalele de la footer se ridica de dupa margine, o singura data ---------- */
-  var peek = document.getElementById("peek");
-  if (peek && "IntersectionObserver" in window && !calm()) {
-    peek.classList.add("is-down");
-    var seen = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) { return; }
-      peek.classList.remove("is-down");
-      seen.disconnect();
-    }, { threshold: 0.6 });
-    seen.observe(peek);
   }
 
   window.MOTION = { fly: fly, bump: bump, wag: logoTail.wag, calm: calm };
