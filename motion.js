@@ -125,6 +125,11 @@
 
       var a = mark.getBoundingClientRect();
       var b = logo.querySelector(".mark").getBoundingClientRect();
+      var pets = splash.querySelector(".splash-pets");
+      if (pets) {
+        pets.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(24px)" }],
+          { duration: 420, delay: 100, easing: EASE_OUT, fill: "both" });
+      }
       splash.querySelector(".splash-bg").animate(
         [{ opacity: 1 }, { opacity: 0 }],
         { duration: 400, delay: 200, easing: "ease", fill: "both" }

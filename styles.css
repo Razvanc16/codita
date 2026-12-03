@@ -60,18 +60,21 @@ button { cursor: pointer; transition: transform .16s var(--ease-out), background
 .cart-btn { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 0; border-radius: var(--radius); background: var(--ink); color: var(--white); font-size: 16px; font-weight: 700; }
 .cart-count { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--white); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 
-/* Hero: text si cainele intr-o forma organica, cu margine valurita jos */
+/* Hero: mesaj central si mai multe animalute decupate intr-o forma organica */
 .hero { background: var(--peach); }
-.hero-main { display: grid; grid-template-columns: 1fr minmax(0, 580px); align-items: center; gap: 40px; padding-top: 28px; }
+.hero-main { display: flex; flex-direction: column; align-items: center; gap: 0; padding-top: 42px; }
+.hero-text { position: relative; z-index: 2; max-width: 900px; text-align: center; }
 .hero h1 { font-size: clamp(40px, 4.7vw, 64px); line-height: 1.04; }
 .nowrap { white-space: nowrap; }
-.hero-sub { margin: 20px 0 0; max-width: 21em; font-size: 18px; line-height: 1.45; color: var(--text-2); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.hero-art { display: block; width: 100%; height: auto; }
-.hero-art g { isolation: isolate; }
-.hero-blob { fill: var(--paper); }
-/* Fundalul pozei e alb curat, iar multiply il face sa ia culoarea formei. */
-.hero-art image { mix-blend-mode: multiply; }
+.hero-sub { margin: 18px auto 0; max-width: 32em; font-size: 18px; line-height: 1.45; color: var(--text-2); }
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
+.hero-scene { position: relative; isolation: isolate; width: min(940px, 100%); height: clamp(230px, 30vw, 390px); margin: 4px auto -1px; overflow: hidden; }
+.hero-scene::before { position: absolute; z-index: -1; content: ""; width: 90%; height: 85%; left: 5%; bottom: -16%; border-radius: 48% 52% 32% 68% / 54% 46% 54% 46%; background: var(--paper); }
+.hero-pet { position: absolute; bottom: 0; display: block; }
+.hero-pet img { display: block; width: 100%; height: auto; object-fit: contain; object-position: bottom; }
+.hero-pet-cat { left: 4%; z-index: 1; width: 26%; }
+.hero-pet-dachshund { left: 29%; z-index: 2; width: 43%; }
+.hero-pet-dog { right: 3%; z-index: 1; width: 26%; }
 .hero-wave { display: block; width: 100%; height: clamp(36px, 7vw, 100px); margin-bottom: -1px; fill: var(--paper); }
 
 /* Avantaje */
@@ -281,12 +284,19 @@ body.cart-open { overflow: hidden; }
 .splash-on .splash, .splash-out .splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; cursor: pointer; }
 .splash-out .splash { pointer-events: none; }
 .splash-bg { position: absolute; inset: 0; background: var(--sand); }
+.splash-pets { position: absolute; inset: auto 0 0; z-index: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 1vw; height: min(39vh, 340px); padding: 0 max(5vw, 16px); overflow: hidden; pointer-events: none; }
+.splash-pet { display: block; flex: none; opacity: 0; transform: translateY(32px); animation: splash-pet-in .7s var(--ease-out) forwards; }
+.splash-pet img { display: block; width: 100%; height: auto; max-height: min(39vh, 340px); object-fit: contain; object-position: bottom; }
+.splash-pet-cat { width: min(24vw, 270px); animation-delay: .18s; }
+.splash-pet-dachshund { width: min(36vw, 400px); animation-delay: .04s; }
+.splash-pet-dog { width: min(24vw, 270px); animation-delay: .28s; }
 .splash-logo { position: relative; width: min(80vw, 560px); }
 .splash-logo .mark { width: 100%; height: auto; transform-origin: 0 0; transition: none; }
 .splash-logo .mark > :last-child { clip-path: inset(0 61% 0 0); transition: clip-path .14s var(--ease-out); }
 .splash-on .logo, .splash-out .logo { visibility: hidden; }
 .biscuit-stage { position: absolute; left: 42%; top: 8%; width: 48%; height: auto; overflow: visible; fill: var(--biscuit); transform: scaleX(-1); }
 .biscuit { transform-origin: 120px 65px; }
+@keyframes splash-pet-in { to { opacity: 1; transform: translateY(0); } }
 
 /* Biscuitele care zboara in cos */
 .flyer, .flyer > div { position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none; }
@@ -319,7 +329,7 @@ body.cart-open { overflow: hidden; }
 /* Ecrane mici */
 @media (max-width: 1000px) {
   .main-nav { display: none; } /* aceleasi linkuri sunt in hero si in footer */
-  .hero-main { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .hero-main { gap: 0; }
   .perks-row { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   .grid-products, .grid-products:not(:has(> :nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bundle, .bundle:nth-child(-n+2) { grid-column: span 3; }
@@ -331,16 +341,24 @@ body.cart-open { overflow: hidden; }
   .mark { height: 46px; }
   .search { order: 3; flex-basis: 100%; max-width: none; }
   #pachete, #produse, #livrare { scroll-margin-top: 121px; }
-  .hero-main { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 32px; }
+  .hero-main { gap: 0; padding-top: 30px; }
   .hero h1 { font-size: 40px; }
   .hero-sub { margin-top: 14px; font-size: 17px; }
-  .hero-cta { gap: 10px; margin-top: 22px; }
+  .hero-cta { gap: 10px; margin-top: 20px; }
   .hero-cta .btn { flex: 1 1 auto; padding: 0 10px; }
+  .hero-scene { width: calc(100% + 24px); height: clamp(215px, 64vw, 280px); margin: 2px -12px -1px; }
+  .hero-pet-cat { left: 0; width: 29%; }
+  .hero-pet-dachshund { left: 25%; width: 50%; }
+  .hero-pet-dog { right: 0; width: 29%; }
+  .splash-pets { height: min(31vh, 250px); padding: 0 2vw; }
+  .splash-pet img { max-height: min(31vh, 250px); }
+  .splash-pet-cat, .splash-pet-dog { width: 29vw; }
+  .splash-pet-dachshund { width: 42vw; }
+  .splash-logo { width: min(78vw, 450px); transform: translateY(-7vh); }
   .peek-dog { width: 30%; }
   .peek .peek-paws { width: 42%; margin-bottom: -7.93%; }
   .peek-cat { width: 20%; }
   .footer-cta { padding-top: 72px; padding-bottom: 48px; }
-  .hero-art { max-width: 400px; margin: 0 auto; }
   .perks-row { gap: 16px 14px; padding-top: 24px; padding-bottom: 24px; font-size: 15px; }
   .perks-row li { gap: 10px; }
   .perks-row svg { width: 26px; height: 26px; }
