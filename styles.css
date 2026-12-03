@@ -71,13 +71,13 @@ button { cursor: pointer; transition: transform .16s var(--ease-out), background
 .hero h1 { max-width: 10.5em; margin: 0 auto; font-size: clamp(40px, 5vw, 76px); line-height: 1.04; }
 /* Fiecare cuvant are masca lui, ca titlul sa se ridice vorba cu vorba. */
 .hero .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
-.hero .w > span { display: inline-block; animation: word-up .6s var(--ease-out) backwards; }
-.hero .w:nth-child(2) > span { animation-delay: 0.05s; }
-.hero .w:nth-child(3) > span { animation-delay: 0.10s; }
-.hero .w:nth-child(4) > span { animation-delay: 0.15s; }
-.hero .w:nth-child(5) > span { animation-delay: 0.20s; }
-.hero .w:nth-child(6) > span { animation-delay: 0.25s; }
-.hero .w:nth-child(7) > span { animation-delay: 0.30s; }
+.hero .w > span { display: inline-block; transform-origin: 0 100%; animation: word-up .5s var(--ease-out) backwards; }
+.hero .w:nth-child(2) > span { animation-delay: 0.04s; }
+.hero .w:nth-child(3) > span { animation-delay: 0.08s; }
+.hero .w:nth-child(4) > span { animation-delay: 0.12s; }
+.hero .w:nth-child(5) > span { animation-delay: 0.16s; }
+.hero .w:nth-child(6) > span { animation-delay: 0.20s; }
+.hero .w:nth-child(7) > span { animation-delay: 0.24s; }
 .hero-sub { margin: 14px auto 0; font-size: 18px; line-height: 1.45; color: var(--text-2); }
 .hero-pets, .ledge { display: grid; grid-template-columns: 1fr minmax(0, 1.15fr) 1fr; }
 .hero-pets { position: relative; z-index: 1; align-items: end; justify-items: center; margin-top: auto; padding-top: 12px; pointer-events: none; }
@@ -86,7 +86,8 @@ button { cursor: pointer; transition: transform .16s var(--ease-out), background
 .hero-dachs { --above: .8958; --edge: 76.5%; width: var(--pet); }
 .hero-cat { --above: .7456; --edge: 91.69%; }
 .hero-hamster { --above: .6985; --edge: 95.3%; width: calc(var(--pet) * .76); }
-.hero-body { display: block; height: 100%; overflow: hidden; }
+/* Taiat doar jos, la margine: sus are loc sa se intinda cand sare. */
+.hero-body { display: block; height: 100%; clip-path: inset(-20% -15% 0 -15%); }
 .hero-pet .hero-paws { position: absolute; top: 0; left: 0; clip-path: inset(calc(var(--edge) - 2px) -10% -10% -10%); filter: drop-shadow(0 6px 7px rgba(42, 26, 18, .28)); }
 .ledge-main { grid-area: 1 / 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 22px 12px 14px; background: var(--accent-dark); }
 .ledge-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-size: 16px; }
@@ -99,19 +100,38 @@ button { cursor: pointer; transition: transform .16s var(--ease-out), background
 /* Intrarea: animalele se ridica de dupa margine, apoi isi pun labutele peste ea, pe rand.
    Asteapta (pets-wait) pana cand intro-ul aproape te-a dus in panou. */
 .hero-pet { --wait: 0s; }
-.hero-cat { --wait: .16s; }
-.hero-hamster { --wait: .26s; }
-.hero-body img { animation: pet-up .7s var(--ease-out) var(--wait) backwards; }
-.hero-pet .hero-paws { animation: paws-on .28s var(--ease-out) calc(var(--wait) + .42s) backwards; }
+.hero-cat { --wait: .1s; }
+.hero-hamster { --wait: .2s; }
+.hero-body img { transform-origin: 50% var(--edge); animation: pet-up .75s var(--wait) backwards; }
+.hero-pet .hero-paws { transform-origin: 50% var(--edge); animation: paws-on .34s calc(var(--wait) + .3s) backwards; }
+.ledge-main .btn { animation: btn-pop .42s .5s backwards; }
 .hero-sub { animation: sub-in .5s var(--ease-out) .3s backwards; }
-.pets-wait .hero-pet img, .pets-wait .hero .w > span, .pets-wait .hero-sub { animation-play-state: paused; }
-@keyframes pet-up { from { transform: translateY(101%); } }
-@keyframes word-up { from { transform: translateY(115%); } }
+.pets-wait .hero-pet img, .pets-wait .hero .w > span, .pets-wait .hero-sub, .pets-wait .ledge-main .btn { animation-play-state: paused; }
+/* Tasneste, se intinde, se turteste si se aseaza. Doar scale dupa ce a ajuns sus, ca sa nu ramana gol la margine. */
+@keyframes pet-up {
+  0% { transform: translateY(101%) scale(.92, 1.1); animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  46% { transform: translateY(0) scale(.95, 1.09); animation-timing-function: ease-in-out; }
+  66% { transform: scale(1.035, .955); animation-timing-function: ease-in-out; }
+  84% { transform: scale(.99, 1.015); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes btn-pop {
+  0% { opacity: 0; transform: scale(.8); animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  55% { opacity: 1; transform: scale(1.06); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes word-up { from { transform: translateY(115%) rotate(7deg); } }
 @keyframes sub-in { from { opacity: 0; transform: translateY(10px); } }
 /* Urmele care traverseaza panoul dupa intro (pawTrail in motion.js) */
 .paw-trail { position: absolute; inset: 0; z-index: 0; pointer-events: none; fill: var(--sage-deep); }
 .paw-trail svg { position: absolute; left: 0; top: 0; opacity: 0; }
-@keyframes paws-on { from { opacity: 0; transform: translateY(-7%); } }
+/* Cresc din margine in jos: daca ar cobori de deasupra, s-ar vedea taietura peste piept. */
+@keyframes paws-on {
+  0% { opacity: 0; transform: scale(1, .2); animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  30% { opacity: 1; }
+  55% { transform: scale(1, 1.14); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
 
 /* Alegerea animalului */
 .photo { display: block; overflow: hidden; background: var(--sand); }
@@ -306,7 +326,7 @@ body.cart-open { overflow: hidden; }
 .splash-on .splash, .splash-out .splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; cursor: pointer; }
 .splash-out .splash { pointer-events: none; }
 .splash-bg { position: absolute; inset: 0; background: var(--sand); }
-.splash-logo { position: relative; width: min(80vw, 560px); }
+.splash-logo { position: relative; transform-origin: 50% 100%; width: min(80vw, 560px); }
 .splash-logo .mark { width: 100%; height: auto; transform-origin: 0 0; transition: none; }
 .splash-logo .mark > :last-child { clip-path: inset(0 61% 0 0); transition: clip-path .14s var(--ease-out); }
 .splash-on .logo, .splash-out .logo { visibility: hidden; }
@@ -412,7 +432,7 @@ body.cart-open { overflow: hidden; }
   .toast { transform: translate(-50%, 0); transition-property: opacity, visibility; }
   .info details::details-content { transition: none; }
   .enter > *, .stepper.is-new, .line.is-new { animation-name: fade; animation-delay: 0s; }
-  .hero-pet img, .hero .w > span, .hero-sub { animation: none !important; }
+  .hero-pet img, .hero .w > span, .hero-sub, .ledge-main .btn { animation: none !important; }
   .press:active { transform: none; }
   .photo img { transition: none; transform: none !important; }
   .overlay { transition-property: opacity, visibility; }

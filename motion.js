@@ -118,11 +118,12 @@
       trail.appendChild(paw);
       var at = "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) rotate(" + (angle * 180 / Math.PI + 90).toFixed(1) + "deg)";
       last = paw.animate([
-        { transform: at + " scale(0.8)", opacity: 0, easing: EASE_OUT },
-        { transform: at, opacity: 1, offset: 0.14 },
+        { transform: at + " scale(0.6)", opacity: 0, easing: EASE_OUT },
+        { transform: at + " scale(1.18)", opacity: 1, offset: 0.12, easing: "ease-in-out" },
+        { transform: at, opacity: 1, offset: 0.24 },
         { transform: at, opacity: 1, offset: 0.6 },
         { transform: at, opacity: 0 }
-      ], { duration: 1300, delay: i * 70, fill: "both" });
+      ], { duration: 1100, delay: i * 50, fill: "both" });
     }
     last.onfinish = function () { trail.remove(); };
   }
@@ -147,6 +148,7 @@
     var tail = createTail(splash.querySelector(".mark-tail"));
     var timer = null;
     var done = false;
+    var hop = null;
 
     /* Biscuitele ocupa 42% - 90% din latimea logoului (vezi .biscuit-stage). */
     function reveal(eaten) {
@@ -157,6 +159,7 @@
       if (done) { return; }
       done = true;
       clearTimeout(timer);
+      if (hop) { hop.cancel(); } /* altfel pozitia logoului se masoara in aer */
       splash.querySelector(".biscuit-stage").style.visibility = "hidden";
       biscuit.style.visibility = "hidden";
       reveal(240);
@@ -168,7 +171,7 @@
       var b = logo.querySelector(".mark").getBoundingClientRect();
       /* Camera coboara: intro-ul urca, iar panoul vine de jos lipit de el.
          Aceeasi durata si curba la toate trei, ca sa para o singura miscare. */
-      var move = { duration: 900, easing: EASE_IN_OUT, fill: "both" };
+      var move = { duration: 750, easing: EASE_IN_OUT, fill: "both" };
       splash.querySelector(".splash-bg").animate(
         [{ transform: "none" }, { transform: "translateY(-100%)" }], move
       );
@@ -183,7 +186,7 @@
       setTimeout(function () {
         root.classList.remove("pets-wait");
         if (top >= 0) { pawTrail(hero); }
-      }, 620);
+      }, 460);
       var out = mark.animate(
         [{ transform: "none" }, { transform: "translate(" + (b.left - a.left) + "px, " + (b.top - a.top) + "px) scale(" + b.width / a.width + ")" }],
         move
@@ -201,7 +204,15 @@
         biscuit.style.visibility = "hidden";
         tail.wag(1);
         reveal(240);
-        timer = setTimeout(finish, 450);
+        /* Logoul sare de bucurie, iar ecranul porneste imediat ce a aterizat. */
+        hop = mark.parentNode.animate([
+          { transform: "none", easing: "ease-in-out" },
+          { transform: "scale(1.06, 0.88)", offset: 0.22, easing: EASE_OUT },
+          { transform: "translateY(-34px) scale(0.96, 1.07)", offset: 0.56, easing: "cubic-bezier(0.32, 0, 0.67, 0)" },
+          { transform: "scale(1.05, 0.92)", offset: 0.82, easing: "ease-in-out" },
+          { transform: "none" }
+        ], { duration: 520 });
+        timer = setTimeout(finish, 530);
         return;
       }
       BITES[i].forEach(function (c) { holes.appendChild(svg("circle", { cx: c[0], cy: c[1], r: c[2] })); });
