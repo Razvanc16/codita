@@ -180,8 +180,8 @@
     $("#result-text").textContent = plural(list.length, " produs", " produse");
     $("#empty").hidden = list.length !== 0;
     renderCards("#products", short ? list.slice(0, FIRST) : list, function (p) {
-      return '<article class="product">' + photo(p.id, 600, 600) +
-        '<h3>' + p.name + '</h3>' +
+      return '<article class="product"><a class="product-link" href="produs.html?id=' + encodeURIComponent(p.id) + '" aria-label="Vezi produsul: ' + p.name + '">' + photo(p.id, 600, 600) +
+        '<h3>' + p.name + '</h3></a>' +
         '<div class="buy-row"><span class="price">' + lei(p.price) + '</span><div class="buy"></div></div></article>';
     }, "Adauga");
   }

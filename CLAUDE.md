@@ -11,6 +11,7 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 
 ## Fisiere
 - `index.html` - structura paginii (header cu cautare, hero, avantaje, alegerea animalului, kituri, produse, livrare si retur, footer, cos lateral).
+- `produs.html` si `produs.js` - pagina de produs dupa `?id=`, detalii si kitul asociat; cosul foloseste aceeasi cheie `codita-cart-v1`.
 - `styles.css` - stiluri, cu tokenii de culoare si font in `:root`.
 - `img/` - logoul ca PNG transparent: `logo.png` (caine, pisica si scris) peste `logo-coada.png` (coada cainelui, strat separat ca sa se miste), `logo-emblema.png` (rotund, footer si retele sociale), `favicon.png`. Scrisul e fontul Damion (OFL).
 - `img/foto/` - pozele, webp. Numele fisierului e id-ul din `data.js` (`ham.webp`, `kit-catel.webp`) sau `animal-<id>.webp` pentru categorii. Produsele sunt patrate 600x600, kiturile 1000x667, categoriile 560x700. Sursele sunt in `img/foto/SURSE.md`.
@@ -32,6 +33,7 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 
 ## Ce functioneaza acum
 - Filtrare pe animal (categorii si butoanele din sectiunea Produse), cautare din header dupa numele produsului, in tot magazinul, mesaj cand nu exista rezultate.
+- Pagina de produs pentru fiecare produs din catalog, cu detalii dinamice si linkuri din poza si numele produsului din lista.
 - Kituri cu economia calculata automat: suma preturilor produselor minus pretul kitului.
 - Cos lateral cu cantitati, total, economie, progres spre livrarea gratuita (prag 150 lei in `data.js`) si sugestie de kit cand cosul contine produse dintr-un kit.
 - "Finalizeaza comanda" doar afiseaza un mesaj de demo.
