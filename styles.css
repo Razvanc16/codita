@@ -144,8 +144,8 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
 
 /* Pagina de produs */
 .product-page { min-height: 60vh; padding-top: 30px; padding-bottom: 88px; }
-.breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 28px; color: var(--text-2); font-size: 15px; }
-.breadcrumbs a { color: var(--text-2); }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; color: var(--text-2); font-size: 15px; }
+.breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
 .product-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); gap: clamp(32px, 7vw, 96px); align-items: center; }
 .product-detail-photo { overflow: hidden; border-radius: var(--radius-photo); background: var(--sand); }
 .product-detail-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
@@ -217,8 +217,9 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
 .site-footer { background: var(--ink); color: #EADFCF; font-size: 15px; }
 .footer-row { border-top: 1px solid rgba(245, 236, 221, .18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
 .footer-logo { display: block; width: 120px; height: 120px; margin-bottom: 14px; }
-.legal { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; }
-.legal a { color: var(--white); }
+.legal { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: flex-start; }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); }
+.tap-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Cos lateral */
 .overlay { position: fixed; inset: 0; z-index: 30; border: 0; padding: 0; background: rgba(42, 26, 18, .55); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
@@ -261,17 +262,18 @@ body.cart-open { overflow: hidden; }
 .toast { opacity: 0; visibility: hidden; transform: translate(-50%, calc(100% + 20px)); transition: opacity .4s ease, transform .4s ease, visibility .4s; }
 .toast.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
-/* ---------- Miscare (logica e in motion.js) ---------- */
-
-/* Pagini legale */
+/* ---------- Pagini legale ---------- */
 .legal-page { max-width: 70ch; margin: 0 auto; padding: 32px 0 88px; }
 .legal-page .draft-note { padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--peach); font-weight: 700; }
 .legal-page h1 { margin: 0 0 28px; font-size: clamp(34px, 4vw, 48px); line-height: 1.08; }
 .legal-page h2 { margin: 36px 0 12px; font-size: 25px; line-height: 1.2; }
 .legal-page p, .legal-page li { line-height: 1.65; }
 .legal-page ul { padding-left: 1.25em; }
-.legal-page .breadcrumbs { margin-bottom: 24px; }
+.legal-page .breadcrumbs { margin-bottom: 12px; }
+.legal-page .return-form { padding: 8px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 @media (max-width: 700px) { .legal-page { padding: 20px 0 64px; } .legal-page h2 { font-size: 22px; } }
+
+/* ---------- Miscare (logica e in motion.js) ---------- */
 
 /* Intro: biscuitele mancat dezvaluie scrisul din logo, la fiecare incarcare a paginii */
 .splash { display: none; }
@@ -360,7 +362,7 @@ body.cart-open { overflow: hidden; }
   .bundle .bundle-body, .bundle:only-child .bundle-body { padding: 20px; }
   .grid-products, .grid-products:not(:has(> :nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
   .product-page { padding-top: 20px; padding-bottom: 64px; }
-  .breadcrumbs { margin-bottom: 20px; }
+  .breadcrumbs { margin-bottom: 8px; }
   .product-detail { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .product-detail-copy { max-width: none; }
   .product-detail h1, .product-missing h1 { font-size: 36px; }

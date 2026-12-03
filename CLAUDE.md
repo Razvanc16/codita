@@ -10,8 +10,9 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 - Se lucreaza pe rand cu Codex, in acelasi folder: regulile sunt in `AGENTS.md`.
 
 ## Fisiere
-- `index.html` - structura paginii (header cu cautare, hero, avantaje, alegerea animalului, kituri, produse, livrare si retur, footer, cos lateral).
+- `index.html` - structura paginii (header cu cautare, hero, avantaje, alegerea animalului, selectii foto pentru joaca/hidratare/confort, kituri, produse, livrare si retur, footer, cos lateral).
 - `produs.html` si `produs.js` - pagina de produs dupa `?id=`: detalii si kitul asociat. `produs.js` scrie doar continutul, iar cosul si butoanele (`[data-buy]`) sunt tot in `app.js`, ca logica sa existe intr-un singur loc. Cautarea de aici trimite la `index.html?q=`.
+- `termeni.html`, `confidentialitate.html` si `retur.html` - pagini legale statice, in stadiu de ciorna si de verificat de un jurist inainte de lansare.
 - `styles.css` - stiluri, cu tokenii de culoare si font in `:root`.
 - `img/` - logoul ca PNG transparent: `logo.png` (caine, pisica si scris) peste `logo-coada.png` (coada cainelui, strat separat ca sa se miste), `logo-emblema.png` (rotund, footer si retele sociale), `favicon.png`. Scrisul e fontul Damion (OFL).
 - `img/foto/` - pozele, webp. Numele fisierului e id-ul din `data.js` (`ham.webp`, `kit-catel.webp`) sau `animal-<id>.webp` pentru categorii. Produsele sunt patrate 600x600, kiturile 1000x667, categoriile 560x700. Sursele sunt in `img/foto/SURSE.md`.
@@ -24,6 +25,7 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 - Culori: fundal crem `#F5ECDD` si `#FCF8F0`, text maro inchis `#2A1A12`, un singur accent portocaliu ars `#BC400A` (butoane, linkuri), piersica `#F8DCC4` (etichete), biscuit `#D9985A` (osul din intro). Cerute de client dupa ce a respins varianta cobalt cu galben: fara bloc mare colorat, aspect mai elegant.
 - Fonturi: Questrial (titluri, preturi) si Karla (text), aceleasi ca pe zori-shop.ro, ca logoul scris de mana sa fie singurul element cu personalitate. Respinse de client: Bricolage Grotesque, Sansita.
 - Asezare: magazin cu poze mari, dupa referintele clientului (PawMart, PawLab, frisk), dar aerisit: clientul a spus ca prima varianta era prea incarcata. Hero piersica pe toata latimea, cu poza decupata intr-o forma organica (SVG `clipPath` in `index.html`) si margine valurita jos, dupa tema Fetch, fiecare informatie apare o singura data, kituri 2 + 3 (nume, continut, pret, economie), produse pe 4 coloane doar cu poza, nume, pret si buton. La inceput se vad 8 produse, restul la buton. Colturi de 10 px la butoane, 18 px la poze. Portocaliu plin doar pe hero, kituri si finalizarea comenzii.
+- Sub alegerea animalului sunt trei carduri foto legate de produse reale din catalog: joaca, hidratare si confort.
 - Descrierile produselor (`desc` din `data.js`) nu se afiseaza in lista, sunt pastrate pentru paginile de produs.
 - Cainele din hero are fundal alb curat si `mix-blend-mode: multiply`, ca sa se topeasca in culoarea formei.
 - Deasupra footerului, trei animale decupate (`margine-*.webp`, fundal transparent) se uita peste margine, dupa referinta CozyPaws. Soricarul are labutele peste margine: `margin-bottom` din `.peek-paws` e legat de latimea lui.
@@ -43,13 +45,14 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 - Date firma: nume SRL sau PFA, CUI, adresa, email, telefon.
 - Curier, termen de livrare, cost de livrare sub 150 lei.
 - Specificatii reale pe fiecare produs (marimi, materiale, capacitati) si raspunsurile din Intrebari frecvente.
-- Paginile legale: Termeni si conditii, Confidentialitate, Politica de retur. Acum linkurile duc la `#contact`.
+- Verificare juridica si completare pagini legale: Termeni si conditii, Confidentialitate si Politica de retur; completati toate campurile dintre paranteze patrate, inclusiv operator, date de contact, curier, procesator de plati, costuri, termene si perioade de pastrare.
 - Preturile reale si reducerile la kituri. Un kit e rentabil doar daca reducerea e mai mica decat ce economisesti la curier si ambalaj, pentru ca pleaca intr-un singur colet. Se calculeaza pe produs, dupa ce se stie costul real de achizitie si de livrare.
 
 ## Verificari legale de facut (Romania)
 Verifica cu un contabil sau un jurist, nu lua ca sfat juridic:
 - Drept de retur de 14 zile pentru cumparaturi online si formular de retur.
-- Date de identificare ale firmei, linkurile ANPC si SOL in footer, politica de confidentialitate si banner de cookie-uri daca folosesti analytics sau reclame.
+- Date de identificare ale firmei, linkul ANPC in footer (platforma europeana SOL s-a inchis pe 20 iulie 2025, deci linkul ei a fost scos), politica de confidentialitate si banner de cookie-uri daca folosesti analytics sau reclame.
+- Functia online de retragere din contract, ceruta de Directiva (UE) 2023/2673 de la 19 iunie 2026 (in Romania, OUG 18/2026): de verificat textul final si de facut odata cu comenzile reale. Modelul de formular din `retur.html` nu o inlocuieste.
 - Facturare, TVA si e-Factura, dupa forma de organizare (PFA sau SRL).
 - Daca produsele vin din afara UE, ia in calcul transportul, taxele vamale si TVA si termenul real de livrare. Livrarea de 1-2 zile din text e valabila doar pentru stoc in Romania.
 
