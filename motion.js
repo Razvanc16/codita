@@ -86,6 +86,53 @@
   var EATEN = [0, 6, 30, 62, 93, 126, 157, 158, 185];
   var BITE_MS = 150;
 
+  /* Un sir de urme de labute traverseaza panoul in arc, pe sub titlu si animale, apoi dispare. */
+  var PAW = "M20 19c-5 0-10 6-10 11 0 4 4 5 10 5s10-1 10-5c0-5-5-11-10-11ZM8 13c-3 0-4 3-3 6s3 5 5 4 3-4 2-6-2-4-4-4Zm24 0c3 0 4 3 3 6s-3 5-5 4-3-4-2-6 2-4 4-4ZM15 4c-3 0-4 3-4 6s2 6 4 6 4-3 4-6-1-6-4-6Zm10 0c3 0 4 3 4 6s-2 6-4 6-4-3-4-6 1-6 4-6Z";
+
+  function pawTrail(hero) {
+    if (calm()) { return; }
+    var w = hero.clientWidth;
+    var floor = hero.querySelector(".ledge").offsetTop;
+    var start = floor * 0.6, rise = floor * 0.5; /* arc lat, pe langa titlu */
+    if (w <= 700) { /* pe telefon: aproape drept, in spatiul dintre text si animale */
+      var text = hero.querySelector(".hero-text");
+      start = (text.offsetTop + text.offsetHeight + hero.querySelector(".hero-dachs").offsetTop + hero.querySelector(".hero-pets").offsetTop) / 2 + 8;
+      rise = 14;
+    }
+    var size = Math.max(24, Math.min(40, w / 32));
+    var count = Math.max(9, Math.min(18, Math.round(w / (size * 2.1))));
+    var trail = document.createElement("div");
+    trail.className = "paw-trail";
+    trail.setAttribute("aria-hidden", "true");
+    hero.appendChild(trail);
+    var last;
+    for (var i = 0; i < count; i++) {
+      var p = (i + 0.5) / count;
+      var slope = -rise * 4 * (1 - 2 * p) / w; /* panta arcului in punctul p */
+      var angle = Math.atan(slope);
+      var side = (i % 2 ? 1 : -1) * size * 0.42;
+      var x = p * w - Math.sin(angle) * side - size / 2;
+      var y = start - rise * 4 * p * (1 - p) + Math.cos(angle) * side - size / 2;
+      var paw = svg("svg", { width: size, height: size, viewBox: "0 0 40 40" });
+      paw.appendChild(svg("path", { d: PAW }));
+      trail.appendChild(paw);
+      var at = "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) rotate(" + (angle * 180 / Math.PI + 90).toFixed(1) + "deg)";
+      last = paw.animate([
+        { transform: at + " scale(0.8)", opacity: 0, easing: EASE_OUT },
+        { transform: at, opacity: 1, offset: 0.14 },
+        { transform: at, opacity: 1, offset: 0.6 },
+        { transform: at, opacity: 0 }
+      ], { duration: 1300, delay: i * 70, fill: "both" });
+    }
+    last.onfinish = function () { trail.remove(); };
+  }
+
+  function svg(name, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+
   function playSplash() {
     var root = document.documentElement;
     var splash = document.getElementById("splash");
@@ -100,12 +147,6 @@
     var tail = createTail(splash.querySelector(".mark-tail"));
     var timer = null;
     var done = false;
-
-    function svg(name, attrs) {
-      var el = document.createElementNS("http://www.w3.org/2000/svg", name);
-      Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
-      return el;
-    }
 
     /* Biscuitele ocupa 42% - 90% din latimea logoului (vezi .biscuit-stage). */
     function reveal(eaten) {
@@ -139,7 +180,10 @@
           { duration: move.duration, easing: move.easing }
         );
       }
-      setTimeout(function () { root.classList.remove("pets-wait"); }, 620);
+      setTimeout(function () {
+        root.classList.remove("pets-wait");
+        if (top >= 0) { pawTrail(hero); }
+      }, 620);
       var out = mark.animate(
         [{ transform: "none" }, { transform: "translate(" + (b.left - a.left) + "px, " + (b.top - a.top) + "px) scale(" + b.width / a.width + ")" }],
         move
