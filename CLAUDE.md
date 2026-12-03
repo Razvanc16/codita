@@ -7,7 +7,7 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 - Site static, fara build si fara dependente: HTML, CSS si JavaScript simplu. Se deschide direct din `index.html` sau cu `python3 -m http.server`.
 - Nu inventa date despre produse, firma sau politici. Ce lipseste ramane intre paranteze patrate, de exemplu `[CUI]`, ca sa se vada ce mai trebuie completat.
 - Pastreaza accesibilitatea: butoane reale, `aria-label` pe butoanele cu icon, focus vizibil, tinte de atingere de cel putin 44 px, contrast bun, `prefers-reduced-motion` respectat.
-- Se lucreaza in paralel cu Codex: regulile de ramuri sunt in `AGENTS.md`.
+- Se lucreaza pe rand cu Codex, in acelasi folder: regulile sunt in `AGENTS.md`.
 
 ## Fisiere
 - `index.html` - structura paginii (header cu cautare, hero, avantaje, alegerea animalului, kituri, produse, livrare si retur, footer, cos lateral).
