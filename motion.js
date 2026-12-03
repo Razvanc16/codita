@@ -89,6 +89,7 @@
   function playSplash() {
     var root = document.documentElement;
     var splash = document.getElementById("splash");
+    if (!splash) { logoTail.wag(0.8); return; } /* produs.html nu are intro */
     if (!root.classList.contains("splash-on")) { splash.remove(); logoTail.wag(0.8); return; }
 
     var biscuit = splash.querySelector(".biscuit");

@@ -11,13 +11,13 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 
 ## Fisiere
 - `index.html` - structura paginii (header cu cautare, hero, avantaje, alegerea animalului, kituri, produse, livrare si retur, footer, cos lateral).
-- `produs.html` si `produs.js` - pagina de produs dupa `?id=`, detalii si kitul asociat; cosul foloseste aceeasi cheie `codita-cart-v1`.
+- `produs.html` si `produs.js` - pagina de produs dupa `?id=`: detalii si kitul asociat. `produs.js` scrie doar continutul, iar cosul si butoanele (`[data-buy]`) sunt tot in `app.js`, ca logica sa existe intr-un singur loc. Cautarea de aici trimite la `index.html?q=`.
 - `styles.css` - stiluri, cu tokenii de culoare si font in `:root`.
 - `img/` - logoul ca PNG transparent: `logo.png` (caine, pisica si scris) peste `logo-coada.png` (coada cainelui, strat separat ca sa se miste), `logo-emblema.png` (rotund, footer si retele sociale), `favicon.png`. Scrisul e fontul Damion (OFL).
 - `img/foto/` - pozele, webp. Numele fisierului e id-ul din `data.js` (`ham.webp`, `kit-catel.webp`) sau `animal-<id>.webp` pentru categorii. Produsele sunt patrate 600x600, kiturile 1000x667, categoriile 560x700. Sursele sunt in `img/foto/SURSE.md`.
 - `img/siluete/` - siluetele de animale din varianta anterioara, nefolosite acum.
 - `data.js` - produsele si kiturile (`window.SHOP`). Aici se schimba catalogul.
-- `motion.js` - miscare: coada interactiva din logo, intro-ul in care biscuitele mancat dezvaluie scrisul din logo, apoi logoul zboara in header (la fiecare incarcare a paginii), biscuitele care zboara in cos. Se incarca inainte de `app.js` (`window.MOTION`). Restul animatiilor sunt la finalul `styles.css`.
+- `motion.js` - miscare: coada interactiva din logo, intro-ul in care biscuitele mancat dezvaluie scrisul din logo, apoi logoul zboara in header (la fiecare incarcare a paginii, dar nu cand vii din alta pagina a site-ului), biscuitele care zboara in cos. Se incarca inainte de `app.js` (`window.MOTION`). Restul animatiilor sunt la finalul `styles.css`.
 - `app.js` - logica: filtrare dupa animal, cautare, cos, bara de livrare gratuita, sugestia de kit. Cosul se salveaza in `localStorage` (`codita-cart-v1`).
 
 ## Design

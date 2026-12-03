@@ -5,18 +5,17 @@
   var S = window.SHOP;
   var STORAGE_KEY = "codita-cart-v1";
 
-  var byId = {};
+  /* Aceeasi logica pe ambele pagini. Pe produs.html nu exista lista si filtre, doar cosul si [data-buy]. */
+  var onShop = !!document.querySelector("#products");
+
+  var byId = Object.create(null);
   S.products.forEach(function (p) { byId[p.id] = p; });
   var bundles = S.bundles.map(function (b) {
     var sep = b.items.reduce(function (s, id) { return s + byId[id].price; }, 0);
     return { id: b.id, pet: b.pet, name: b.name, items: b.items, price: b.price, sep: sep, save: sep - b.price };
   });
-  var bundleById = {};
-  var bundleOf = {};
-  bundles.forEach(function (b) {
-    bundleById[b.id] = b;
-    b.items.forEach(function (id) { bundleOf[id] = b; });
-  });
+  var bundleById = Object.create(null);
+  bundles.forEach(function (b) { bundleById[b.id] = b; });
   var petById = {};
   S.pets.forEach(function (p) { petById[p.id] = p; });
 
@@ -125,15 +124,22 @@
       box.innerHTML = list.map(cardHtml).join("");
       box.setAttribute("data-key", key);
     }
-    list.forEach(function (x, i) {
-      var slot = box.children[i].querySelector(".buy");
-      var qty = state.cart[x.id] || 0;
-      var html = stepperHtml(x.id, qty, addLabel, x.name);
-      if (slot.getAttribute("data-qty") === String(qty)) { return; }
-      var active = slot.contains(document.activeElement) ? document.activeElement.getAttribute("data-action") : null;
-      slot.innerHTML = html;
-      slot.setAttribute("data-qty", qty);
-      if (active) { (slot.querySelector('[data-action="' + active + '"]') || slot.querySelector(".plus, .btn")).focus(); }
+    list.forEach(function (x, i) { fillSlot(box.children[i].querySelector(".buy"), x, addLabel); });
+  }
+
+  function fillSlot(slot, x, addLabel) {
+    var qty = state.cart[x.id] || 0;
+    if (slot.getAttribute("data-qty") === String(qty)) { return; }
+    var active = slot.contains(document.activeElement) ? document.activeElement.getAttribute("data-action") : null;
+    slot.innerHTML = stepperHtml(x.id, qty, addLabel, x.name);
+    slot.setAttribute("data-qty", qty);
+    if (active) { (slot.querySelector('[data-action="' + active + '"]') || slot.querySelector(".plus, .btn")).focus(); }
+  }
+
+  /* Butoanele din pagina de produs. */
+  function renderSlots() {
+    document.querySelectorAll("[data-buy]").forEach(function (slot) {
+      fillSlot(slot, itemOf(slot.getAttribute("data-buy")), slot.getAttribute("data-label"));
     });
   }
 
@@ -180,7 +186,7 @@
     $("#result-text").textContent = plural(list.length, " produs", " produse");
     $("#empty").hidden = list.length !== 0;
     renderCards("#products", short ? list.slice(0, FIRST) : list, function (p) {
-      return '<article class="product"><a class="product-link" href="produs.html?id=' + encodeURIComponent(p.id) + '" aria-label="Vezi produsul: ' + p.name + '">' + photo(p.id, 600, 600) +
+      return '<article class="product"><a class="product-link" href="produs.html?id=' + p.id + '">' + photo(p.id, 600, 600) +
         '<h3>' + p.name + '</h3></a>' +
         '<div class="buy-row"><span class="price">' + lei(p.price) + '</span><div class="buy"></div></div></article>';
     }, "Adauga");
@@ -214,7 +220,7 @@
     var html = "";
     if (ids.length === 0) {
       html = '<div class="cart-empty"><p class="t">Cosul e gol.</p><p class="s">Alege animalul si adauga un kit sau un produs.</p>' +
-        '<a class="btn btn-primary" href="#pachete" data-action="close-and-go">Vezi kiturile</a></div>';
+        '<a class="btn btn-primary" href="' + (onShop ? "" : "index.html") + '#pachete" data-action="close-and-go">Vezi kiturile</a></div>';
     } else {
       var ordered = bundles.map(function (b) { return b.id; }).concat(S.products.map(function (p) { return p.id; }));
       ordered.forEach(function (id) {
@@ -242,7 +248,13 @@
           '<button class="btn press" type="button" data-action="add" data-id="' + suggest.id + '" data-toast="">Adauga kitul</button></div>';
       }
     }
-    $("#cart-lines").innerHTML = html;
+    /* Randurile se refac, asa ca focusul se pune inapoi pe acelasi buton. */
+    var box = $("#cart-lines");
+    var active = box.contains(document.activeElement) ? document.activeElement : null;
+    box.innerHTML = html;
+    if (active) {
+      (box.querySelector('[data-action="' + active.getAttribute("data-action") + '"][data-id="' + active.getAttribute("data-id") + '"]') || $("#drawer-close")).focus();
+    }
 
     $("#cart-foot").hidden = ids.length === 0;
     $("#total").textContent = lei(t.total);
@@ -254,12 +266,15 @@
 
   /* entering = true doar cand se schimba filtrul, nu la cantitati si nu la cautare. */
   function renderAll(entering) {
-    $("#bundles").classList.toggle("enter", !!entering);
-    $("#products").classList.toggle("enter", !!entering);
-    renderTiles();
-    renderPills();
-    renderBundles();
-    renderProducts();
+    if (onShop) {
+      $("#bundles").classList.toggle("enter", !!entering);
+      $("#products").classList.toggle("enter", !!entering);
+      renderTiles();
+      renderPills();
+      renderBundles();
+      renderProducts();
+    }
+    renderSlots();
     renderCart();
   }
 
@@ -333,7 +348,14 @@
     }
   });
 
+  /* Pe pagina de produs, cautarea e un formular care duce la index.html?q=... */
+  if (onShop) {
+    state.query = new URLSearchParams(window.location.search).get("q") || "";
+    $("#cauta").value = state.query;
+  }
+
   $("#cauta").addEventListener("input", function (e) {
+    if (!onShop) { return; }
     state.query = e.target.value;
     /* Cautarea din header e in tot magazinul, nu doar la animalul ales. */
     if (state.query.trim() && state.pet !== "toate") { state.pet = "toate"; renderAll(); }
@@ -349,4 +371,8 @@
 
   $("#drawer").inert = true;
   renderAll();
+
+  /* Din alta pagina ajungi direct la sectiune, fara derulare lina peste toata pagina. */
+  var target = onShop && window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+  if (target) { target.scrollIntoView({ behavior: "instant", block: "start" }); }
 })();

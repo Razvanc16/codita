@@ -11,9 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&amp;family=Questrial&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>
-/* Intro la fiecare incarcare, dar nu la miscare redusa. Dupa 6 secunde dispare orice ar fi. */
+/* Intro la fiecare incarcare, dar nu la miscare redusa si nu cand vii din alta pagina a site-ului.
+   Dupa 6 secunde dispare orice ar fi. */
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var nav = performance.getEntriesByType("navigation")[0];
+  var inside = document.referrer.indexOf(location.origin + "/") === 0 || location.hash || location.search;
+  if (inside && !(nav && nav.type === "reload")) { return; }
   var c = document.documentElement.classList;
   c.add("splash-on");
   setTimeout(function () { c.remove("splash-on"); }, 6000);
