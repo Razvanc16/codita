@@ -18,7 +18,7 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 - `img/foto/` - pozele, webp. Numele fisierului e id-ul din `data.js` (`ham.webp`, `kit-catel.webp`) sau `animal-<id>.webp` pentru categorii. Produsele sunt patrate 600x600, kiturile 1000x667, categoriile 560x700. Sursele sunt in `img/foto/SURSE.md`.
 - `img/siluete/` - siluetele de animale din varianta anterioara, nefolosite acum.
 - `data.js` - produsele si kiturile (`window.SHOP`). Aici se schimba catalogul.
-- `motion.js` - miscare: coada interactiva din logo, intro-ul in care biscuitele mancat dezvaluie scrisul din logo, apoi logoul zboara in header (la fiecare incarcare a paginii, dar nu cand vii din alta pagina a site-ului), biscuitele care zboara in cos. Se incarca inainte de `app.js` (`window.MOTION`). Restul animatiilor sunt la finalul `styles.css`.
+- `motion.js` - miscare: coada interactiva din logo, intro-ul in care biscuitele mancat dezvaluie scrisul din logo, apoi ecranul coboara in hero si logoul ramane in header (la fiecare incarcare a paginii, dar nu cand vii din alta pagina a site-ului), biscuitele care zboara in cos. Se incarca inainte de `app.js` (`window.MOTION`). Restul animatiilor sunt la finalul `styles.css`.
 - `app.js` - logica: filtrare dupa animal, cautare, cos, bara de livrare gratuita, sugestia de kit. Cosul se salveaza in `localStorage` (`codita-cart-v1`).
 
 ## Design
@@ -27,7 +27,7 @@ Demo de magazin pentru un prieten al lui Armand (dropshipping / revanzare de pro
 - Asezare: magazin cu poze mari, dupa referintele clientului (PawMart, PawLab, frisk), dar aerisit: clientul a spus ca prima varianta era prea incarcata. Hero piersica pe toata latimea, fiecare informatie apare o singura data, kituri 2 + 3 (nume, continut, pret, economie), produse pe 4 coloane doar cu poza, nume, pret si buton. La inceput se vad 8 produse, restul la buton. Colturi de 10 px la butoane, 18 px la poze. Portocaliu plin doar pe hero, kituri si finalizarea comenzii.
 - Sub alegerea animalului sunt trei carduri foto legate de produse reale din catalog: joaca, hidratare si confort.
 - Descrierile produselor (`desc` din `data.js`) nu se afiseaza in lista, sunt pastrate pentru paginile de produs.
-- Hero dupa referinta CozyPaws: titlu centrat, trei animale (`margine-*.webp`, fundal transparent) care se uita peste marginea a trei panouri. In mijloc sunt butoanele, pe laterale avantajele. La intrare, animalele se ridica de dupa margine dupa intro-ul cu biscuitele (CSS, `pet-up` si `paws-on`). Soricarul e aceeasi poza de doua ori, taiata la 77.6%: corpul in spatele marginii, labutele peste ea.
+- Hero dupa referinta CozyPaws: titlu centrat, trei animale (`margine-*.webp`, fundal transparent) care se uita peste marginea a trei panouri. In mijloc sunt butoanele, pe laterale avantajele. La intrare, animalele se ridica de dupa margine dupa intro-ul cu biscuitele, care urca in timp ce panoul vine de jos, ca o camera care coboara (`finish()` in `motion.js`, apoi CSS, `pet-up` si `paws-on`). Soricarul e aceeasi poza de doua ori, taiata la 77.6%: corpul in spatele marginii, labutele peste ea.
 - Din referinte nu s-au preluat recenziile, notele si numarul de clienti: nu exista date reale.
 - Sectiunea "Pentru cine cumperi azi?" are butoane cu poze pe animal. Alegerea filtreaza kiturile si produsele si coboara la kituri.
 - Evita: eticheta cu litere mari deasupra fiecarui titlu, un singur cuvant colorat intr-un titlu, carduri identice peste tot, animatii de aparitie la fiecare sectiune.

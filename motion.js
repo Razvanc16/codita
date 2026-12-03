@@ -69,7 +69,7 @@
 
   /* ---------- Biscuitele de la intrare ----------
      Biscuitele sta in locul numelui din logo. Cu fiecare muscatura apare din
-     scrisul "Codita", apoi logoul intreg zboara la locul lui din header.
+     scrisul "Codita", apoi ecranul coboara in panoul cu animale, iar logoul ramane in header.
      Clasa "splash-on" e pusa pe <html> din <head>, la fiecare incarcare. */
   var BITES = [
     [[226, 20, 22], [238, 44, 18], [204, 6, 16]],
@@ -125,13 +125,24 @@
 
       var a = mark.getBoundingClientRect();
       var b = logo.querySelector(".mark").getBoundingClientRect();
+      /* Camera coboara: intro-ul urca, iar panoul vine de jos lipit de el.
+         Aceeasi durata si curba la toate trei, ca sa para o singura miscare. */
+      var move = { duration: 900, easing: EASE_IN_OUT, fill: "both" };
       splash.querySelector(".splash-bg").animate(
-        [{ opacity: 1 }, { opacity: 0 }],
-        { duration: 400, delay: 200, easing: "ease", fill: "both" }
+        [{ transform: "none" }, { transform: "translateY(-100%)" }], move
       );
+      var hero = document.getElementById("top");
+      var top = hero.getBoundingClientRect().top;
+      if (top >= 0) { /* daca pagina s-a reincarcat mai jos, panoul nu se vede */
+        hero.animate(
+          [{ transform: "translateY(" + (window.innerHeight - top) + "px)" }, { transform: "none" }],
+          { duration: move.duration, easing: move.easing }
+        );
+      }
+      setTimeout(function () { root.classList.remove("pets-wait"); }, 620);
       var out = mark.animate(
         [{ transform: "none" }, { transform: "translate(" + (b.left - a.left) + "px, " + (b.top - a.top) + "px) scale(" + b.width / a.width + ")" }],
-        { duration: 650, easing: EASE_IN_OUT, fill: "forwards" }
+        move
       );
       out.onfinish = function () {
         splash.remove();

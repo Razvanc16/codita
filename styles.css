@@ -63,21 +63,23 @@ button { cursor: pointer; transition: transform .16s var(--ease-out), background
 
 /* Hero: mesaj central si trei animale care se uita peste marginea panourilor.
    Soricarul e aceeasi poza de doua ori: corpul taiat la margine si labutele peste panou. */
-.hero { background: var(--peach); overflow: hidden; }
-.hero-text { padding-top: clamp(32px, 4vw, 56px); text-align: center; }
-.hero h1 { font-size: clamp(40px, 4.7vw, 64px); line-height: 1.04; }
+/* Panoul umple primul ecran; --dachs e latimea soricarului si tine si de inaltimea ecranului.
+   Umbra plina acopera locul headerului cat timp panoul urca la final de intro. */
+.hero { --dachs: clamp(240px, min(33vw, 52svh), 540px); display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header-h)), 940px, 85vw); background: var(--peach); box-shadow: 0 calc(-1 * var(--header-h)) 0 var(--peach); overflow: hidden; }
+.hero-text { padding-top: clamp(28px, 5svh, 64px); text-align: center; }
+.hero h1 { max-width: 10.5em; margin: 0 auto; font-size: clamp(40px, 5vw, 76px); line-height: 1.04; }
 .nowrap { white-space: nowrap; }
 .hero-sub { margin: 16px auto 0; font-size: 18px; line-height: 1.45; color: var(--text-2); }
 .hero-pets, .ledge { display: grid; grid-template-columns: 1fr minmax(0, 1.2fr) 1fr; }
-.hero-pets { position: relative; z-index: 1; align-items: end; justify-items: center; margin-top: 20px; pointer-events: none; }
+.hero-pets { position: relative; z-index: 1; align-items: end; justify-items: center; margin-top: auto; padding-top: 16px; pointer-events: none; }
 .hero-pet { position: relative; display: block; overflow: hidden; }
 .hero-pet img { display: block; width: 100%; height: auto; }
-.hero-cat { width: min(17vw, 290px); }
-.hero-dog { width: min(23vw, 390px); }
-.hero-dachs { width: min(33vw, 540px); aspect-ratio: 760 / 499; overflow: visible; }
+.hero-cat { width: calc(var(--dachs) * .52); }
+.hero-dog { width: calc(var(--dachs) * .7); }
+.hero-dachs { width: var(--dachs); aspect-ratio: 760 / 499; overflow: visible; }
 .hero-body { display: block; height: 100%; overflow: hidden; }
 .hero-pet .hero-paws { position: absolute; top: 0; left: 0; clip-path: inset(77.6% 0 0 0); }
-.ledge-main { grid-area: 1 / 2; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 12px; padding: calc(min(33vw, 540px) * .19 + 20px) 20px 28px; background: var(--accent); }
+.ledge-main { grid-area: 1 / 2; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 12px; padding: calc(var(--dachs) * .19 + 20px) 20px 28px; background: var(--accent); }
 .ledge-side { display: flex; flex-direction: column; justify-content: center; gap: 14px; width: 100%; margin: 0; padding: 24px 20px; list-style: none; background: var(--peach-deep); font-size: 17px; line-height: 1.3; }
 .ledge-left { grid-area: 1 / 1; }
 .ledge-right { grid-area: 1 / 3; }
@@ -87,15 +89,14 @@ button { cursor: pointer; transition: transform .16s var(--ease-out), background
 .ledge-main .btn-clear { border: 1.5px solid var(--white); background: none; color: var(--white); }
 
 /* Intrarea: animalele se ridica de dupa margine, apoi soricarul pune labutele peste ea.
-   Asteapta cat timp intro-ul cu biscuitele e pe ecran. */
-.hero-pet > img:first-child, .hero-body img { animation: pet-up .8s var(--ease-out) .35s backwards; }
-.hero-cat > img:first-child { animation-delay: .6s; }
-.hero-dog > img:first-child { animation-delay: .72s; }
-.hero-pet .hero-paws { animation: paws-on .28s var(--ease-out) .85s backwards; }
-.splash-on .hero-pet img { animation-play-state: paused; }
+   Asteapta (pets-wait) pana cand intro-ul aproape te-a dus in panou. */
+.hero-pet > img:first-child, .hero-body img { animation: pet-up .7s var(--ease-out) backwards; }
+.hero-cat > img:first-child { animation-delay: .14s; }
+.hero-dog > img:first-child { animation-delay: .22s; }
+.hero-pet .hero-paws { animation: paws-on .28s var(--ease-out) .45s backwards; }
+.pets-wait .hero-pet img { animation-play-state: paused; }
 @keyframes pet-up { from { transform: translateY(101%); } }
 @keyframes paws-on { from { opacity: 0; transform: translateY(-7%); } }
-
 
 /* Alegerea animalului */
 .photo { display: block; overflow: hidden; background: var(--sand); }
@@ -337,9 +338,10 @@ body.cart-open { overflow: hidden; }
   .mark { height: 46px; }
   .search { order: 3; flex-basis: 100%; max-width: none; }
   #pachete, #produse, #livrare { scroll-margin-top: 121px; }
+  .hero { --header-h: 121px; min-height: min(calc(100svh - var(--header-h)), 760px); }
   .hero h1 { font-size: 40px; }
   .hero-sub { margin-top: 14px; font-size: 17px; }
-  .hero-pets { grid-template-columns: 24fr 47fr 29fr; margin-top: 28px; }
+  .hero-pets { grid-template-columns: 24fr 47fr 29fr; padding-top: 28px; }
   .hero-cat, .hero-dog, .hero-dachs { width: 100%; }
   .ledge { grid-template-columns: 1fr 1fr; }
   .ledge-main { grid-area: 1 / 1 / 2 / 3; gap: 10px; padding: calc(47vw * .19 + 18px) 16px 24px; }
